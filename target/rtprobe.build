@@ -1,0 +1,23 @@
+# mkifs buildfile for a bootable QNX 8.0 x86_64 image that runs rtprobe.
+#
+#   mkifs -v target/rtprobe.build build/rtprobe.ifs
+
+[virtual=x86_64,multiboot] .bootstrap = {
+    startup-x86
+    PATH=/proc/boot:/bin LD_LIBRARY_PATH=/proc/boot:/lib:/usr/lib
+    procnto-smp-instr
+}
+
+[+script] .script = {
+    display_msg "QNX 8.0 rtprobe image - starting measurement"
+    rtprobe
+    display_msg "rtprobe finished - dropping to a shell"
+    [+session] sh &
+}
+
+libc.so
+libgcc_s.so.1
+ldqnx-64.so.2
+[type=link] /usr/lib/ldqnx-64.so.2=/proc/boot/ldqnx-64.so.2
+sh
+rtprobe = ./build/rtprobe
