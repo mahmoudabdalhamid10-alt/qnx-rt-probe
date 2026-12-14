@@ -14,6 +14,7 @@ import time
 img = sys.argv[1]
 out = sys.argv[2]
 seconds = int(sys.argv[3])
+interval = float(sys.argv[4]) if len(sys.argv) > 4 else 1.0
 sock_path = "/tmp/rtprobe-mon.sock"
 if os.path.exists(sock_path):
     os.unlink(sock_path)
@@ -32,7 +33,7 @@ s.settimeout(10)
 for i in range(seconds):
     path = os.path.join(out, "frame%04d.ppm" % i)
     s.sendall(("screendump %s\n" % path).encode())
-    time.sleep(1.0)
+    time.sleep(interval)
 
 s.sendall(b"quit\n")
 time.sleep(0.5)

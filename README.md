@@ -127,6 +127,12 @@ waiter's priority and cannot be pushed aside by the medium thread. Those two
 numbers are set by the test's own work amounts, so they should reproduce
 closely on any target.
 
+Numbers move between runs on the same host, because the host is shared: the
+run recorded in the demo video, on the same machine minutes later, reported a
+mean offset of +1277 us (p99 +1716 us) with no load, and 601.7 ms / 200.4 ms
+for the two inversion cases. The inversion split stays put; the jitter figures
+drift with whatever else the host is doing.
+
 The jitter numbers are not a hardware latency figure and should not be quoted
 as one. This host has no KVM, so QEMU translates every guest instruction, and
 the ~1 ms mean offset is mostly the cost of that translation. The loaded case
